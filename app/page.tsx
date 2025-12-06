@@ -1,79 +1,88 @@
-import Link from 'next/link';
-import { 
-  QrCode, FileText, Calendar, Image, Database, 
-  Code, FolderOpen, Type, UserCircle, Ruler 
-} from 'lucide-react';
+import Link from "next/link";
+import {
+  QrCode,
+  FileText,
+  Calendar,
+  Image,
+  Database,
+  Code,
+  FolderOpen,
+  Type,
+  UserCircle,
+  Ruler,
+} from "lucide-react";
+import { Header } from "@/components/ui/header";
 
 const studios = [
   {
-    id: 'qr',
-    name: 'QR Studio',
+    id: "qr",
+    name: "QR Studio",
     icon: QrCode,
-    description: 'Create, manage, and track QR codes',
-    status: 'active',
+    description: "Create, manage, and track QR codes",
+    status: "active",
   },
   {
-    id: 'invoices',
-    name: 'Invoices Pro',
+    id: "invoices",
+    name: "Invoices Pro",
     icon: FileText,
-    description: 'Professional invoice generation and management',
-    status: 'active',
+    description: "Professional invoice generation and management",
+    status: "active",
   },
   {
-    id: 'bookings',
-    name: 'Bookings Mini',
+    id: "bookings",
+    name: "Bookings Mini",
     icon: Calendar,
-    description: 'Simple appointment scheduling',
-    status: 'coming-soon',
+    description: "Simple appointment scheduling",
+    status: "coming-soon",
   },
   {
-    id: 'media',
-    name: 'Media Studio',
+    id: "media",
+    name: "Media Studio",
     icon: Image,
-    description: 'Image and video tools',
-    status: 'active',
+    description: "Image and video tools",
+    status: "active",
   },
   {
-    id: 'data',
-    name: 'Data Studio',
+    id: "data",
+    name: "Data Studio",
     icon: Database,
-    description: 'Data transformation and analysis',
-    status: 'coming-soon',
+    description: "Data transformation and analysis",
+    status: "coming-soon",
   },
   {
-    id: 'devtools',
-    name: 'DevTools',
+    id: "devtools",
+    name: "DevTools",
     icon: Code,
-    description: 'Developer utilities',
-    status: 'coming-soon',
+    description: "Developer utilities",
+    status: "coming-soon",
   },
   {
-    id: 'files',
-    name: 'Files Studio',
+    id: "files",
+    name: "Files Studio",
     icon: FolderOpen,
-    description: 'File conversion and management',
-    status: 'coming-soon',
+    description: "File conversion and management",
+    status: "coming-soon",
   },
   {
-    id: 'text',
-    name: 'Text Studio',
+    id: "text",
+    name: "Text Studio",
     icon: Type,
-    description: 'Text processing tools',
-    status: 'coming-soon',
+    description: "Text processing tools",
+    status: "coming-soon",
   },
   {
-    id: 'identity',
-    name: 'Identity Studio',
+    id: "identity",
+    name: "Identity Studio",
     icon: UserCircle,
-    description: 'Identity and credential tools',
-    status: 'coming-soon',
+    description: "Identity and credential tools",
+    status: "coming-soon",
   },
   {
-    id: 'measure',
-    name: 'Measure Studio',
+    id: "measure",
+    name: "Measure Studio",
     icon: Ruler,
-    description: 'Conversion and measurement tools',
-    status: 'coming-soon',
+    description: "Conversion and measurement tools",
+    status: "coming-soon",
   },
 ];
 
@@ -81,29 +90,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <header className="border-b border-white/10 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Toolzspace
-            </h1>
-            <div className="flex gap-4">
-              <Link 
-                href="/auth/signin" 
-                className="px-4 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link 
-                href="/auth/signup" 
-                className="px-4 py-2 text-sm font-medium bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all"
-              >
-                Get Started
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -138,15 +125,17 @@ export default function HomePage() {
                   href={`/studios/${studio.id}`}
                   className="group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-purple-500/50 transition-all"
                 >
-                  {studio.status === 'coming-soon' && (
+                  {studio.status === "coming-soon" && (
                     <div className="absolute top-4 right-4 px-3 py-1 text-xs font-medium bg-purple-500/20 text-purple-300 rounded-full">
                       Coming Soon
                     </div>
                   )}
                   <Icon className="w-12 h-12 text-purple-400 mb-4 group-hover:text-pink-400 transition-colors" />
                   <h4 className="text-xl font-semibold mb-2">{studio.name}</h4>
-                  <p className="text-white/60 text-sm mb-4">{studio.description}</p>
-                  {studio.status === 'active' && (
+                  <p className="text-white/60 text-sm mb-4">
+                    {studio.description}
+                  </p>
+                  {studio.status === "active" && (
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-white/40">$2/month</span>
                       <span className="text-sm font-medium text-purple-400 group-hover:text-pink-400">
@@ -168,7 +157,9 @@ export default function HomePage() {
               <div className="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl font-bold text-purple-400">1</span>
               </div>
-              <h4 className="text-lg font-semibold mb-2">Choose Your Studios</h4>
+              <h4 className="text-lg font-semibold mb-2">
+                Choose Your Studios
+              </h4>
               <p className="text-white/60 text-sm">
                 Pick only the studios you need. No bundles, no waste.
               </p>
@@ -177,7 +168,9 @@ export default function HomePage() {
               <div className="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl font-bold text-purple-400">2</span>
               </div>
-              <h4 className="text-lg font-semibold mb-2">Subscribe for $2/mo</h4>
+              <h4 className="text-lg font-semibold mb-2">
+                Subscribe for $2/mo
+              </h4>
               <p className="text-white/60 text-sm">
                 Each studio is just $2 per month. Cancel anytime.
               </p>
@@ -201,13 +194,22 @@ export default function HomePage() {
           <div className="flex items-center justify-between text-sm text-white/40">
             <p>© 2024 Toolzspace. Built with Next.js, Supabase, and Stripe.</p>
             <div className="flex gap-6">
-              <Link href="/about" className="hover:text-white/60 transition-colors">
+              <Link
+                href="/about"
+                className="hover:text-white/60 transition-colors"
+              >
                 About
               </Link>
-              <Link href="/privacy" className="hover:text-white/60 transition-colors">
+              <Link
+                href="/privacy"
+                className="hover:text-white/60 transition-colors"
+              >
                 Privacy
               </Link>
-              <Link href="/terms" className="hover:text-white/60 transition-colors">
+              <Link
+                href="/terms"
+                className="hover:text-white/60 transition-colors"
+              >
                 Terms
               </Link>
             </div>

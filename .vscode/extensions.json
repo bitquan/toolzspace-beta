@@ -1,0 +1,35 @@
+{
+  "recommendations": [
+    // Essential
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+
+    // TypeScript/JavaScript
+    "ms-vscode.vscode-typescript-next",
+
+    // React/Next.js
+    "dsznajder.es7-react-js-snippets",
+
+    // Git
+    "eamodio.gitlens",
+
+    // Utilities
+    "christian-kohler.path-intellisense",
+    "formulahendry.auto-rename-tag",
+    "streetsidesoftware.code-spell-checker",
+
+    // Theme (optional)
+    "GitHub.github-vscode-theme",
+
+    // Database (Supabase/PostgreSQL)
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-pg",
+
+    // API Testing
+    "humao.rest-client",
+
+    // Icons
+    "PKief.material-icon-theme"
+  ]
+}
