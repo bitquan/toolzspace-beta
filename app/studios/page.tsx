@@ -93,6 +93,7 @@ const studios = [
 
 export default function StudiosPage() {
   const { user, isLoading } = useUser();
+  const isDevMode = process.env.NEXT_PUBLIC_DEV_MODE === "true";
 
   if (isLoading) {
     return (
@@ -126,12 +127,24 @@ export default function StudiosPage() {
         </div>
 
         {/* User Info */}
-        <div className="mb-8 p-4 bg-purple-500/10 border border-purple-500/20 rounded-lg">
-          <p className="text-sm text-white/80">
-            ✅ Signed in as{" "}
-            <span className="font-medium text-white">{user?.email}</span>
-          </p>
-        </div>
+        {user && (
+          <div className="mb-8 p-4 bg-purple-500/10 border border-purple-500/20 rounded-lg">
+            <p className="text-sm text-white/80">
+              ✅ Signed in as{" "}
+              <span className="font-medium text-white">{user?.email}</span>
+            </p>
+          </div>
+        )}
+
+        {/* Dev Mode Banner */}
+        {isDevMode && (
+          <div className="mb-8 p-4 bg-green-500/10 border border-green-500/20 rounded-lg">
+            <p className="text-sm text-green-300">
+              🔓 <span className="font-semibold">Dev Mode Active</span> - Studio
+              payments bypassed for development
+            </p>
+          </div>
+        )}
 
         {/* Studios Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -171,16 +184,27 @@ export default function StudiosPage() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-white/40">Monthly</span>
-                      <span className="font-semibold text-white">$2.00</span>
+                      <span className="font-semibold text-white">
+                        {isDevMode ? "FREE (Dev)" : "$2.00"}
+                      </span>
                     </div>
 
                     <Link
                       href={`/studios/${studio.id}`}
                       className="flex items-center justify-center gap-2 w-full py-2 px-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg font-medium hover:from-purple-600 hover:to-pink-600 transition-all"
                     >
-                      <Lock className="w-4 h-4" />
-                      Subscribe
-                      <ArrowRight className="w-4 h-4" />
+                      {isDevMode ? (
+                        <>
+                          <ArrowRight className="w-4 h-4" />
+                          Open Studio
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="w-4 h-4" />
+                          Subscribe
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
                     </Link>
                   </div>
                 )}
